@@ -1,0 +1,16 @@
+[package]
+name = "ct_navigator_bevy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = { version = "*", features = ["dynamic_linking", "bevy_dev_tools"] } # Or latest version
+nifti = "*" # For NIFTI file parsing
+nalgebra = "*" # For linear algebra if not using Bevy's glam directly for NIFTI affine
+# Or use `niffler` if prefered for NIFTI
+# Or `glam` (Bevy's math lib) if using it for NIFTI affine transformations
+flate2 = "1.0"
+bytemuck = { version = "1.23", features = ["derive"] } # features needed for casting slices
+log = "0.4"
+clap = { version = "4.4", features = ["derive"] }
+image = "0.24"
