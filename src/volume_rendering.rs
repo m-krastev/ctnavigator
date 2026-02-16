@@ -85,7 +85,7 @@ impl Plugin for VolumeRenderingPlugin {
     fn build(&self, app: &mut App) {
         app.add_plugins(MaterialPlugin::<VolumeMaterial>::default())
             .add_systems(Startup, setup_volume_entity.after(NiftiLoadingSystemSet))
-            // .add_systems(Update, update_volume_material_settings)
+            .add_systems(Update, update_volume_material_settings)
             ;
     }
 }
@@ -232,7 +232,12 @@ fn setup_volume_entity(
     }));
 
     // 4. Spawn the volume entity with a unit cube mesh and the material
-    let mesh_handle = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
+    // Use the size of the NIFTI volume to scale the unit cube mesh
+    // let [width, height, depth] = nifti_asset.dimensions.as_vec3().to_array();
+    // let mesh_handle = meshes.add(Cuboid::new(width, height, depth));
+
+    // For some reason, the unit cube mesh causes the performance to not degrade as much as the other mesh.
+    let mesh_handle: Handle<Mesh> = meshes.add(Cuboid::new(1.0, 1.0, 1.0)); // Unit cube mesh
     commands.spawn((
         VolumeRenderedEntity,
         volume_transform,

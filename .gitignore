@@ -20,3 +20,6 @@ target/
 *.nii
 *.npy
 extra
+
+.vscode
+.clinerules
